@@ -1,14 +1,58 @@
 import { useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown, ArrowUpRight, Layers3 } from 'lucide-react';
+import { Link, NavLink } from 'react-router-dom';
+import { ArrowUpRight, Menu, X, Fingerprint } from 'lucide-react';
 
-const segments=[['Affiliates & Creators','/solutions/affiliates'],['Brands & Advertisers','/solutions/brands'],['Agencies','/solutions/agencies'],['Affiliate Networks','/solutions/networks'],['Campaign Managers','/solutions/campaign-managers'],['Academy & Educators','/solutions/academy'],['Service Marketplace','/solutions/marketplace'],['Enterprise Partners','/solutions/enterprise']];
-export { segments };
-export default function Layout({children}){
- const [open,setOpen]=useState(false),[mega,setMega]=useState(false); const loc=useLocation();
- const linkClass=({isActive})=>`navlink ${isActive?'active':''}`;
- return <><header className="site-header"><div className="container nav-wrap"><Link to="/" className="brand" onClick={()=>setOpen(false)}><span className="brand-mark"><Layers3 size={21}/></span><span>RTI<span className="brand-dot">.</span><small>RAKASA TEKNOLOGI INDONESIA</small></span></Link>
- <nav className={`desktop-nav ${open?'mobile-open':''}`}><NavLink to="/platform" className={linkClass}>Platform</NavLink><div className="nav-dropdown" onMouseEnter={()=>setMega(true)} onMouseLeave={()=>setMega(false)}><button className="navlink" onClick={()=>setMega(!mega)}>Solutions <ChevronDown size={14}/></button>{mega&&<div className="mega-menu"><div><span className="eyebrow">BUILT FOR EVERY ROLE</span><h3>One ecosystem.<br/>Many ways to grow.</h3><p>Purpose-built tools for every player in the affiliate economy.</p><Link to="/solutions" className="text-link" onClick={()=>setMega(false)}>Explore solutions <ArrowUpRight size={15}/></Link></div><div className="mega-links">{segments.map(([n,p])=><Link key={p} to={p} onClick={()=>setMega(false)}>{n}<ArrowUpRight size={14}/></Link>)}</div></div>}</div><NavLink to="/business-model" className={linkClass}>Business Model</NavLink><NavLink to="/technology" className={linkClass}>Technology</NavLink><NavLink to="/about" className={linkClass}>About RTI</NavLink></nav>
- <div className="nav-actions"><Link to="/contact" className="nav-contact">Let's talk</Link><Link to="/register" className="btn btn-primary btn-small">Get started <ArrowUpRight size={15}/></Link></div><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button></div></header>
- <main key={loc.pathname}>{children}</main><footer className="footer"><div className="container"><div className="footer-top"><div><Link to="/" className="brand footer-brand"><span className="brand-mark"><Layers3 size={21}/></span><span>RTI<span className="brand-dot">.</span><small>RAKASA TEKNOLOGI INDONESIA</small></span></Link><p className="footer-tag">The operating system for a<br/>smarter affiliate business.</p></div><div className="footer-col"><b>Explore</b><Link to="/platform">Platform</Link><Link to="/solutions">Solutions</Link><Link to="/business-model">Business model</Link><Link to="/technology">Technology</Link></div><div className="footer-col"><b>Company</b><Link to="/about">About RTI</Link><Link to="/contact">Contact</Link><Link to="/register">Get started</Link></div><div className="footer-cta"><span className="eyebrow">READY TO BUILD?</span><h3>Turn your affiliate<br/>ambition into a system.</h3><Link to="/contact" className="btn btn-light">Talk to our team <ArrowUpRight size={16}/></Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Rakasa Teknologi Indonesia. All rights reserved.</span><span>Build. Grow. Monetize. Scale.</span></div></div></footer></>;
+export default function Layout({ children }) {
+  const [open, setOpen] = useState(false);
+  const nav = [
+    ['Platform', '/platform'],
+    ['For You', '/solutions'],
+    ['Opportunities', '/workspace/campaigns'],
+    ['About', '/about']
+  ];
+
+  return (
+    <div className="ap-site">
+      <header className="ap-header">
+        <div className="ap-nav">
+          <Link to="/" className="ap-brand" onClick={() => setOpen(false)}>
+            <span className="ap-brand-icon"><Fingerprint size={25}/></span>
+            <span>AFFILIATOR<span className="ap-brand-light">PASSPORT</span><small>YOUR GROWTH IDENTITY</small></span>
+          </Link>
+          <nav className={open ? 'ap-links ap-links-open' : 'ap-links'}>
+            {nav.map(([label, url]) => (
+              <NavLink key={url} to={url} onClick={() => setOpen(false)}>{label}</NavLink>
+            ))}
+            <Link to="/workspace" className="ap-mobile-workspace" onClick={() => setOpen(false)}>Explore workspace ↗</Link>
+          </nav>
+          <div className="ap-nav-actions">
+            <Link to="/workspace" className="ap-login">Explore demo</Link>
+            <Link to="/register" className="ap-button ap-button-small">Get your Passport <ArrowUpRight size={16}/></Link>
+          </div>
+          <button className="ap-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
+            {open ? <X/> : <Menu/>}
+          </button>
+        </div>
+      </header>
+      <main>{children}</main>
+      <footer className="ap-footer">
+        <div className="ap-footer-main">
+          <div>
+            <Link to="/" className="ap-brand ap-footer-brand">
+              <span className="ap-brand-icon"><Fingerprint size={25}/></span>
+              <span>AFFILIATOR<span className="ap-brand-light">PASSPORT</span><small>YOUR GROWTH IDENTITY</small></span>
+            </Link>
+            <p>Your influence is an asset.<br/>Build it. Prove it. Grow with it.</p>
+          </div>
+          <div><b>Explore</b><Link to="/platform">The platform</Link><Link to="/solutions">Who it's for</Link><Link to="/workspace">Product demo</Link></div>
+          <div><b>Join the ecosystem</b><Link to="/register">Get your Passport</Link><Link to="/workspace/campaigns">Explore opportunities</Link><Link to="/contact">Partnership inquiries</Link></div>
+          <div className="ap-footer-cta"><span>YOUR NEXT CHAPTER STARTS HERE</span><h3>Stop being just another profile.</h3><Link to="/register" className="ap-button">Build your Passport <ArrowUpRight size={16}/></Link></div>
+        </div>
+        <div className="ap-footer-bottom">
+          <span>© {new Date().getFullYear()} Affiliator Passport. All rights reserved.</span>
+          <span>A product by PT Rakasa Teknologi Indonesia</span>
+        </div>
+      </footer>
+    </div>
+  );
 }
