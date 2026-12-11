@@ -1,3 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-export default defineConfig({base:'/ratech/',plugins:[react()] })
+
+const isGitHubPages = process.env.GITHUB_ACTIONS === 'true';
+
+export default defineConfig({
+  base: isGitHubPages ? '/ratech/' : '/',
+  plugins: [react()]
+});
